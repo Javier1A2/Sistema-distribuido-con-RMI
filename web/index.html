@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Ingreso - Sistema Distribuido</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:20px}
+    label{display:block;margin-top:8px}
+    input,button,textarea{padding:6px;margin-top:4px}
+    .row{margin-bottom:12px}
+    pre{background:#f4f4f4;padding:10px}
+    #app{max-width:900px}
+    #loginBox, #filesBox{border:1px solid #ddd;padding:12px;margin-bottom:12px}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>Sistema Distribuido — Gestión de archivos</h1>
+
+    <div id="loginBox">
+      <h2>Iniciar sesión</h2>
+      <div class="row">
+        <label>Usuario <input id="loginUser" /></label>
+        <label>Contraseña <input id="loginPass" type="password" /></label>
+        <button id="btnLogin">Entrar</button>
+      </div>
+      <pre id="loginOut"></pre>
+      <div style="margin-top:8px">
+        <button id="btnRegister">Crear cuenta</button>
+      </div>
+    </div>
+
+    <div id="filesBox" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>Mis archivos</h2>
+        <div>
+          <span id="currentUser"></span>
+          <button id="btnLogout">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>Contenido del archivo</label>
+        <textarea id="fileContent" rows="6" cols="80"></textarea>
+      </div>
+      <div class="row">
+        <label>File id <input id="fileId" /></label>
+        <button id="btnCreateFile">Crear</button>
+        <button id="btnListFiles">Listar</button>
+        <button id="btnDownload">Abrir</button>
+        <button id="btnUpdate">Actualizar</button>
+        <button id="btnDelete">Eliminar</button>
+      </div>
+
+      <pre id="filesOut"></pre>
+      <pre id="fileContentOut"></pre>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
